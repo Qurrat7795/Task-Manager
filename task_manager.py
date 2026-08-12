@@ -1,9 +1,9 @@
 # ============================================================
-# Task Manager CLI Application
+# Smart Task Manager CLI Application
 # Author: Qurrat
 # Description:
-# A simple command-line Task Manager that allows users to
-# add, view, complete, and delete tasks.
+# A simple, interactive command-line task management application written in Python.  
+# The program helps users create and organize tasks by priority, category, status, and due date, with useful search, filtering, deadline, and statistics features.
 # ============================================================
 
 # List to store all tasks
