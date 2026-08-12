@@ -26,11 +26,12 @@ def display_menu():
     print("4.  Mark Task as Completed")
     print("5.  Search Task")
     print("6.  Filter Tasks")
-    print("7.  View Today's Tasks")
-    print("8.  View Overdue Tasks")
-    print("9.  View Statistics")
-    print("10. Delete Task")
-    print("11. Exit")
+    print("7.  Sort Tasks")
+    print("8.  View Today's Tasks")
+    print("9.  View Overdue Tasks")
+    print("10. View Statistics")
+    print("11. Delete Task")
+    print("12. Exit")
 
     print("=" * 45)
 
@@ -391,6 +392,87 @@ def filter_tasks():
         )
 
 # ------------------------------------------------------------
+# Function to sort tasks
+# ------------------------------------------------------------
+def sort_tasks():
+
+    if len(tasks) == 0:
+        print("No tasks available.")
+        return
+
+    print("\nSort Tasks")
+    print("1. Sort by Name")
+    print("2. Sort by Priority")
+    print("3. Sort by Due Date")
+    print("4. Sort by Status")
+
+    choice = input("Enter choice: ")
+
+    if choice == "1":
+
+        sorted_tasks = sorted(
+            tasks,
+            key=lambda task: task["name"].lower()
+        )
+
+    elif choice == "2":
+
+        priority_order = {
+            "High": 1,
+            "Medium": 2,
+            "Low": 3
+        }
+
+        sorted_tasks = sorted(
+            tasks,
+            key=lambda task: priority_order[task["priority"]]
+        )
+
+    elif choice == "3":
+
+        sorted_tasks = sorted(
+            tasks,
+            key=lambda task: (
+                datetime.strptime(
+                    task["due_date"],
+                    "%d-%m-%Y"
+                )
+                if task["due_date"]
+                else datetime.max
+            )
+        )
+
+    elif choice == "4":
+
+        sorted_tasks = sorted(
+            tasks,
+            key=lambda task: task["completed"]
+        )
+
+    else:
+        print("Invalid choice!")
+        return
+
+    print("\n========== SORTED TASKS ==========")
+
+    for index, task in enumerate(sorted_tasks, start=1):
+
+        status = "Completed" if task["completed"] else "Pending"
+
+        due = task["due_date"] if task["due_date"] else "No deadline"
+
+        print(
+            f"{index}. {task['name']}\n"
+            f"   Status   : {status}\n"
+            f"   Priority : {task['priority']}\n"
+            f"   Category : {task['category']}\n"
+            f"   Due Date : {due}"
+        )
+
+        print("-" * 45)
+
+    print("=" * 45)
+# ------------------------------------------------------------
 # Function to add overdue tasks
 # ------------------------------------------------------------
 def view_overdue_tasks():
@@ -557,24 +639,27 @@ def main():
                 filter_tasks()
 
             elif choice == 7:
-                view_today_tasks()
+                sort_tasks()
 
             elif choice == 8:
-                view_overdue_tasks()
+                view_today_tasks()
 
             elif choice == 9:
-                show_statistics()
+                view_overdue_tasks()
 
             elif choice == 10:
-                delete_task()
+                show_statistics()
 
             elif choice == 11:
+                delete_task()
+
+            elif choice == 12:
                 print("\nThank you for using Smart Task Manager.")
                 print("Goodbye!")
                 break
 
             else:
-                print("Invalid choice! Please choose between 1 and 11.")
+                print("Invalid choice! Please choose between 1 and 12.")
 
         except ValueError:
             print("Invalid input! Please enter a number.")
